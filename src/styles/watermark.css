@@ -1,0 +1,72 @@
+:root {
+  --watermark-opacity: 0.045;
+}
+
+.scales-watermark {
+  position: fixed;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(78vw, 45rem, calc(72svh * 548 / 405));
+  /* Show the emblem above the lettering in the existing 548 × 579 logo. */
+  aspect-ratio: 548 / 405;
+  -webkit-mask-size: 100% auto;
+  mask-size: 100% auto;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+  /* One solid color for both the hammer and scales. Difference blending makes
+     the same mark dark on white and light on the black footer. */
+  background-color: #fff;
+  mix-blend-mode: difference;
+  opacity: var(--watermark-opacity);
+  pointer-events: none;
+  user-select: none;
+  /* Stay over page panels and the footer, below navigation and dialogs. */
+  z-index: 20;
+}
+
+/* Lift the card with its photo so its hover transform cannot trap the image
+   beneath the watermark. Detailed practice photos and attorney portraits use the same layer. */
+.practice-area-card,
+.practice-area-photo,
+.attorney-photo {
+  position: relative;
+  z-index: 21;
+}
+
+.reading-panel {
+  position: relative;
+  z-index: 21;
+  background-color: #fff;
+}
+
+/* Keep the opening text on white and place its emblem in the right column.
+   The page watermark resumes below this section. */
+.home-hero {
+  position: relative;
+  z-index: 21;
+  background-color: #fff;
+}
+
+.hero-scales {
+  width: min(100%, 30rem);
+  aspect-ratio: 548 / 405;
+  -webkit-mask-size: 100% auto;
+  mask-size: 100% auto;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: alpha;
+  background-color: #11141a;
+  opacity: var(--watermark-opacity);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1023px) {
+  .hero-scales { width: min(70%, 20rem); }
+}

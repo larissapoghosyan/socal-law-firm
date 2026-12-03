@@ -108,6 +108,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#11141A] font-sans selection:bg-[#C5A880] selection:text-[#11141A]">
+      <ScalesWatermark />
       <Header 
         currentPage={currentPageState} 
         setCurrentPage={setCurrentPage}
@@ -176,7 +177,7 @@ function Header({ currentPage, setCurrentPage, openConsultModal }: any) {
 
   const navItems = [
     { id: "home", label: "Home" },
-    { id: "about", label: "Attorney" },
+    { id: "about", label: "About Us" },
     { 
       id: "practice-areas", 
       label: "Practice Areas",
@@ -406,12 +407,17 @@ function MobileBottomBar({ openConsultModal }: any) {
   );
 }
 
+// Use the logo alpha as a single-color emblem; crop the lettering below it.
+function ScalesWatermark({ className = "scales-watermark" }: { className?: string }) {
+  return <div aria-hidden="true" className={className} style={{ maskImage: `url(${logoImg})`, WebkitMaskImage: `url(${logoImg})` }} />;
+}
+
 // Home Page Component
 function HomePage({ setCurrentPage, openConsultModal }: any) {
   return (
     <main className="pt-28 sm:pt-36 pb-20 lg:pb-0">
       {/* Hero Section */}
-      <section className="relative bg-[#FFFFFF] text-[#11141A] py-16 lg:py-24 overflow-hidden border-b border-slate-200">
+      <section className="home-hero relative bg-[#FFFFFF] text-[#11141A] py-16 lg:py-24 overflow-hidden border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-8">
@@ -423,10 +429,10 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
               </h1>
               
               <p className="text-base sm:text-lg lg:text-xl text-slate-800 leading-relaxed font-sans border-l-4 border-[#C5A880] pl-6 font-medium">
-                At So Cal Legal Group, we believe every client deserves honesty, respect, and unwavering advocacy. We built our firm on integrity, trust, and a commitment to standing up for individuals when they need it most. Whether you are facing workplace injustice, recovering from a serious injury, or dealing with a defective vehicle, our mission is simple: protect your rights, guide you through the legal process, and fight relentlessly for the outcome you deserve. At So Cal Legal Group, we take pride in providing personalized representation with the dedication, compassion, and results-driven approach every client deserves.
+                At So Cal Legal Group, we believe every client deserves honesty, respect, and unwavering advocacy. We built our firm on integrity, trust, and a commitment to standing up for individuals when they need it most. Whether you are facing workplace injustice, recovering from a serious injury, or dealing with a defective vehicle, our mission is simple: protect your rights, guide you through the legal process, and fight relentlessly for the outcome you deserve. We take pride in providing personalized representation with the dedication, compassion, and results-driven approach every client deserves.
               </p>
               
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-4">
                 <button 
                   onClick={openConsultModal}
                   className="bg-[#C5A880] hover:bg-[#B89758] text-[#11141A] px-7 py-4 rounded-xl text-sm sm:text-base font-bold shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer uppercase tracking-wider border border-[#B89758] whitespace-nowrap flex-shrink-0 text-center">
@@ -441,28 +447,15 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
               </div>
             </div>
 
-            {/* Featured Portrait Card */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-md">
-                <div className="relative bg-[#FFFFFF] border-2 border-[#C5A880]/60 rounded-3xl overflow-hidden shadow-2xl">
-                  <img 
-                    src={headshot2} 
-                    alt="Arpi Sislyan, Esq. - Partner"
-                    className="w-full h-auto object-cover" 
-                  />
-                  <div className="p-6 bg-[#FFFFFF] text-[#11141A] border-t-2 border-[#C5A880]/50">
-                    <h3 className="text-2xl font-bold font-serif text-[#11141A]">Arpi Sislyan, Esq.</h3>
-                    <p className="text-[#B89758] text-sm font-bold tracking-widest uppercase mt-1">PARTNER</p>
-                  </div>
-                </div>
-              </div>
+            <div className="lg:col-span-5 flex items-center justify-center" aria-hidden="true">
+              <ScalesWatermark className="hero-scales" />
             </div>
           </div>
         </div>
       </section>
 
       {/* Practice Area Cards Section */}
-      <section className="py-24 bg-[#FFFFFF] border-b border-slate-200">
+      <section className="py-24 bg-transparent border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <span className="text-xs font-bold tracking-widest text-[#11141A] uppercase bg-[#C5A880]/15 px-4 py-1.5 rounded-full border border-[#C5A880]/40">
@@ -480,7 +473,7 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
               title="Employment Law"
               category="Workplace Rights"
               imgSrc={employmentImg}
-              description="Employees deserve to be treated fairly, lawfully, and with dignity. At So Cal Legal Group, we represent individuals facing wrongful termination, workplace harassment, discrimination, retaliation, wage and hour violations, and other employment disputes. We understand the emotional and financial toll these situations can create, and we are committed to protecting your rights while aggressively pursuing the justice and compensation you deserve."
+              description="Employees deserve to be treated fairly, lawfully, and with dignity. We represent individuals facing wrongful termination, workplace harassment, discrimination, retaliation, wage and hour violations, and other employment disputes. We understand the emotional and financial toll these situations can create, and we are committed to protecting your rights while aggressively pursuing the justice and compensation you deserve."
               onClick={() => setCurrentPage("employment-law")}
             />
             <PracticeAreaCard
@@ -488,7 +481,7 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
               title="Personal Injury"
               category="Accident & Injury"
               imgSrc={injuryImg}
-              description="A serious injury can disrupt every aspect of your life — physically, emotionally, and financially. Whether you were injured in a motor vehicle accident, slip and fall, or another act of negligence, So Cal Legal Group is prepared to fight for the maximum compensation available for your injuries, lost wages, pain and suffering, and future damages. Our goal is not only to help you recover financially, but to help you move forward with confidence."
+              description="A serious injury can disrupt every aspect of your life: physically, emotionally, and financially. Whether you were injured in a motor vehicle accident, slip and fall, or another act of negligence, we are prepared to fight for the maximum compensation available for your injuries, lost wages, pain and suffering, and future damages. Our goal is not only to help you recover financially, but to help you move forward with confidence."
               onClick={() => setCurrentPage("personal-injury")}
             />
             <PracticeAreaCard
@@ -496,7 +489,7 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
               title="Lemon Law"
               category="Consumer Protection"
               imgSrc={lemonImg}
-              description="Purchasing or leasing a defective vehicle can be frustrating, stressful, and costly. California law protects consumers from being stuck with vehicles that repeatedly fail to meet quality and safety standards. At So Cal Legal Group, we help clients hold manufacturers accountable and pursue buybacks, replacements, and financial compensation under California Lemon Law."
+              description="Purchasing or leasing a defective vehicle can be frustrating, stressful, and costly. California law protects consumers from being stuck with vehicles that repeatedly fail to meet quality and safety standards. We help clients hold manufacturers accountable and pursue buybacks, replacements, and financial compensation under California Lemon Law."
               onClick={() => setCurrentPage("lemon-law")}
             />
           </div>
@@ -504,20 +497,20 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
       </section>
 
       {/* Core Values Section */}
-      <section className="py-24 bg-[#FFFFFF] border-b border-slate-200">
+      <section className="py-24 bg-transparent border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           <div className="grid lg:grid-cols-2 gap-12 items-stretch">
             {/* Trust & Integrity */}
-            <div className="bg-[#FFFFFF] text-[#11141A] p-10 rounded-3xl border-2 border-slate-200 shadow-xl flex flex-col justify-between">
+            <div className="reading-panel bg-[#FFFFFF] text-[#11141A] p-10 rounded-3xl border-2 border-slate-200 shadow-xl flex flex-col justify-between">
               <div>
                 <h2 className="text-3xl lg:text-4xl font-serif font-bold mb-6 text-[#11141A] leading-tight">
                   Representation Built on Trust, Integrity & Results
                 </h2>
                 <p className="text-slate-700 leading-relaxed mb-6 text-base">
-                  At So Cal Legal Group, we understand that hiring an attorney is a major decision. That is why we prioritize honesty, communication, and personalized attention from the very beginning. We believe every client deserves to feel informed, supported, and confident throughout the legal process. Our firm takes the time to understand your goals, answer your questions, and develop a strategy tailored to your specific situation.
+                  We understand that hiring an attorney is a major decision. That is why we prioritize honesty, communication, and personalized attention from the very beginning. We believe every client deserves to feel informed, supported, and confident throughout the legal process. Our firm takes the time to understand your goals, answer your questions, and develop a strategy tailored to your specific situation.
                 </p>
                 <p className="text-slate-700 leading-relaxed text-base">
-                  We are committed to building lasting relationships with our clients through transparency, accessibility, and relentless advocacy. When you work with So Cal Legal Group, you can trust that your case will receive the attention, preparation, and dedication it deserves.
+                  We are committed to building lasting relationships with our clients through transparency, accessibility, and relentless advocacy. You can trust that your case will receive the attention, preparation, and dedication it deserves.
                 </p>
               </div>
               <div className="mt-8 pt-6 border-t border-slate-200 flex items-center gap-3 text-[#B89758] font-bold text-sm">
@@ -527,13 +520,13 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
             </div>
 
             {/* Relentless Advocacy */}
-            <div className="bg-[#FFFFFF] p-10 rounded-3xl border-2 border-slate-200 shadow-xl flex flex-col justify-between">
+            <div className="reading-panel bg-[#FFFFFF] p-10 rounded-3xl border-2 border-slate-200 shadow-xl flex flex-col justify-between">
               <div>
                 <h3 className="text-3xl font-serif font-bold mb-6 text-[#11141A]">
                   Relentless Advocacy for Meaningful Results
                 </h3>
                 <p className="text-slate-700 leading-relaxed mb-6 text-base">
-                  At So Cal Legal Group, we are committed to delivering results that make a real difference in our clients’ lives. We approach every case with strategic preparation, aggressive advocacy, and a willingness to take matters as far as necessary to protect our clients’ interests. Whether negotiating a favorable settlement or litigating in court, we fight tirelessly to maximize the compensation and outcome our clients deserve.
+                  We are committed to delivering results that make a real difference in our clients’ lives. We approach every case with strategic preparation, aggressive advocacy, and a willingness to take matters as far as necessary to protect our clients’ interests. Whether negotiating a favorable settlement or litigating in court, we fight tirelessly to maximize the compensation and outcome our clients deserve.
                 </p>
                 <p className="text-slate-700 leading-relaxed text-base">
                   We do not believe in quick resolutions that undervalue a client’s case. Our firm prepares every matter with diligence and determination because we understand what is at stake for the individuals and families we represent.
@@ -547,7 +540,7 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
           </div>
 
           {/* Contingency Fee Box */}
-          <div className="bg-[#FFFFFF] border-2 border-[#C5A880]/60 p-8 sm:p-10 rounded-3xl shadow-lg">
+          <div className="reading-panel bg-[#FFFFFF] border-2 border-[#C5A880]/60 p-8 sm:p-10 rounded-3xl shadow-lg">
             <div className="flex items-start gap-5">
               <Shield className="w-10 h-10 text-[#B89758] flex-shrink-0 mt-1" />
               <div>
@@ -555,7 +548,7 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
                   No Recovery, No Fee
                 </h3>
                 <p className="text-slate-700 leading-relaxed text-base sm:text-lg">
-                  We believe quality legal representation should be accessible to those who need it most. That is why So Cal Legal Group handles cases on a contingency fee basis — meaning you pay nothing unless we successfully recover compensation on your behalf. We also offer free consultations so you can speak directly with an attorney, understand your rights, and explore your legal options without financial pressure or obligation.
+                  We believe quality legal representation should be accessible to those who need it most. That is why we handle cases on a contingency fee basis, meaning you pay nothing unless we successfully recover compensation on your behalf. We also offer free consultations so you can speak directly with an attorney, understand your rights, and explore your legal options without financial pressure or obligation.
                 </p>
               </div>
             </div>
@@ -564,17 +557,13 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
       </section>
 
       {/* Attorney Spotlight Section */}
-      <section className="py-24 bg-[#FFFFFF] border-b border-slate-200">
+      <section className="py-24 bg-transparent border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200">
-              <img 
-                src={headshot1} 
-                alt="Arpi Sislyan, Esq."
-                className="w-full h-full object-cover" 
-              />
+            <div className="attorney-photo relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200">
+              <img src={headshot1} alt="Arpi Sislyan, Esq." className="w-full h-full object-cover" />
             </div>
-            <div className="space-y-6 pt-2">
+            <div className="reading-panel bg-[#FFFFFF] p-6 sm:p-10 rounded-3xl border-2 border-slate-200 shadow-xl space-y-6">
               <span className="inline-block text-xs font-bold tracking-widest text-[#11141A] uppercase bg-[#C5A880]/15 px-4 py-1.5 rounded-full border border-[#C5A880]/40 mb-3">
                 Founding Partner
               </span>
@@ -586,6 +575,9 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
               </p>
               <p className="text-lg text-slate-700 leading-relaxed">
                 Ms. Sislyan earned her Juris Doctor from the University of West Los Angeles, where she received the prestigious Witkin Award in Business Associations for academic excellence. She was admitted to the State Bar of California in May of 2022.
+              </p>
+              <p className="text-lg text-slate-700 leading-relaxed">
+                When she’s not advocating for her clients, Arpi enjoys exploring new destinations and making memories with family and friends.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-4">
                 <button 
@@ -607,20 +599,20 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
       </section>
 
       {/* Consultation CTA Banner */}
-      <section className="py-20 bg-[#FFFFFF]">
+      <section className="py-20 bg-transparent">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#FFFFFF] text-[#11141A] rounded-3xl p-10 sm:p-14 border-2 border-[#C5A880] shadow-2xl text-center space-y-8 relative overflow-hidden">
+          <div className="reading-panel bg-[#FFFFFF] text-[#11141A] rounded-3xl p-10 sm:p-14 border-2 border-[#C5A880] shadow-2xl text-center space-y-8 relative overflow-hidden">
             
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#11141A] bg-[#C5A880]/15 border border-[#C5A880]/40 px-4 py-1.5 rounded-full">
               Free Legal Consultation
             </span>
 
             <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#11141A] leading-tight">
-              Let So Cal Legal Group Stand Up For You
+              Your Rights Matter. Let’s Protect Them.
             </h2>
 
             <p className="text-lg text-slate-700 leading-relaxed max-w-3xl mx-auto">
-              If you have been wronged, injured, or taken advantage of, you do not have to face it alone. So Cal Legal Group is ready to protect your rights, guide you through the legal process, and fight for the justice and compensation you deserve. Contact us today to schedule your free consultation.
+              If you have been wronged, injured, or taken advantage of, you do not have to face it alone. We are ready to protect your rights, guide you through the legal process, and fight for the justice and compensation you deserve. Contact us today to schedule your free consultation.
             </p>
 
               <div className="flex flex-col sm:flex-row justify-center items-stretch sm:items-center gap-4 pt-4">
@@ -648,7 +640,7 @@ function PracticeAreaCard({ icon, title, category, description, imgSrc, onClick 
   return (
     <div 
       onClick={onClick}
-      className="group bg-[#FFFFFF] border-2 border-[#C5A880]/40 hover:border-[#C5A880] rounded-3xl p-8 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between hover:-translate-y-1"
+      className="practice-area-card group bg-[#FFFFFF] border-2 border-[#C5A880]/40 hover:border-[#C5A880] rounded-3xl p-8 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between hover:-translate-y-1"
     >
       <div>
         <div className="flex justify-between items-center mb-6">
@@ -699,21 +691,17 @@ function PracticeAreaCard({ icon, title, category, description, imgSrc, onClick 
 function AboutPage({ setCurrentPage, openConsultModal }: any) {
   return (
     <main className="pt-28 sm:pt-36 pb-20 lg:pb-0">
-      <section className="py-20 bg-[#FFFFFF] border-b border-slate-200">
+      <section className="py-20 bg-transparent border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             {/* Left: Portrait & Contact Card */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200">
-                <img 
-                  src={headshot2} 
-                  alt="Arpi Sislyan, Esq." 
-                  className="w-full h-auto object-cover"
-                />
+              <div className="attorney-photo bg-[#FFFFFF] rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-200">
+                <img src={headshot2} alt="Arpi Sislyan, Esq." className="w-full h-auto object-cover" />
               </div>
 
               {/* Attorney Contact Details */}
-              <div className="bg-[#FFFFFF] text-[#11141A] border-2 border-[#C5A880] rounded-3xl p-7 shadow-xl space-y-5">
+              <div className="reading-panel bg-[#FFFFFF] text-[#11141A] border-2 border-[#C5A880] rounded-3xl p-7 shadow-xl space-y-5">
                 <h3 className="font-serif font-bold text-2xl text-[#11141A] border-b border-slate-200 pb-3">
                   Contact Details
                 </h3>
@@ -773,7 +761,7 @@ function AboutPage({ setCurrentPage, openConsultModal }: any) {
                 <p className="text-lg text-[#B89758] font-bold tracking-wider uppercase mt-2">Founding Partner</p>
               </div>
 
-              <div className="space-y-6 text-lg text-slate-800 leading-relaxed font-sans">
+              <div className="reading-panel space-y-6 text-lg text-slate-800 leading-relaxed font-sans">
                 <p>
                   Arpi Sislyan is the Founding Partner of So Cal Legal Group and a results-driven attorney dedicated to helping clients navigate complex legal matters with strategy, precision, and purpose. With a thoughtful and comprehensive approach, Ms. Sislyan utilizes both pre-litigation and litigation strategies to pursue the most effective resolution possible.
                 </p>
@@ -791,7 +779,7 @@ function AboutPage({ setCurrentPage, openConsultModal }: any) {
                 </p>
                 
                 <p>
-                  At So Cal Legal Group, Ms. Sislyan and her team are committed to delivering strategic legal solutions while ensuring every client receives the attention, respect, and personalized representation they deserve.
+                  Ms. Sislyan and her team are committed to delivering strategic legal solutions while ensuring every client receives the attention, respect, and personalized representation they deserve.
                 </p>
               </div>
 
@@ -801,14 +789,14 @@ function AboutPage({ setCurrentPage, openConsultModal }: any) {
                   Education & Bar Admissions
                 </h3>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-[#FFFFFF] p-6 rounded-2xl border-2 border-[#C5A880]/60 shadow-md">
+                  <div className="reading-panel bg-[#FFFFFF] p-6 rounded-2xl border-2 border-[#C5A880]/60 shadow-md">
                     <Award className="w-8 h-8 text-[#B89758] mb-3" />
                     <h4 className="font-serif font-bold text-[#11141A] text-lg mb-1">University of West Los Angeles</h4>
                     <p className="text-sm font-bold text-[#11141A] mb-2">Juris Doctor (J.D.)</p>
                     <p className="text-xs text-slate-700 leading-relaxed">Received the prestigious Witkin Award in Business Associations for academic excellence.</p>
                   </div>
 
-                  <div className="bg-[#FFFFFF] text-[#11141A] p-6 rounded-2xl border-2 border-[#C5A880]/80 shadow-md">
+                  <div className="reading-panel bg-[#FFFFFF] text-[#11141A] p-6 rounded-2xl border-2 border-[#C5A880]/80 shadow-md">
                     <Shield className="w-8 h-8 text-[#B89758] mb-3" />
                     <h4 className="font-serif font-bold text-[#11141A] text-lg mb-1">Bar Admission & Certification</h4>
                     <p className="text-sm font-bold text-[#11141A] mt-2 leading-snug">
@@ -837,14 +825,14 @@ function EmploymentLawPage({ openConsultModal }: any) {
   return (
     <main className="pt-24 sm:pt-28 pb-20 lg:pb-0">
       {/* Header Banner */}
-      <section className="py-8 sm:py-10 bg-slate-100 text-[#11141A] border-b border-slate-200 text-center">
+      <section className="py-8 sm:py-10 bg-transparent text-[#11141A] border-b border-slate-200 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <span className="text-xs font-bold text-[#B89758] uppercase tracking-widest block">Practice Area Overview</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#11141A]">
             Employment Law
           </h1>
           {/* Practice Area Photo */}
-          <div className="max-w-lg mx-auto w-full bg-slate-50 rounded-2xl overflow-hidden border-2 border-[#C5A880]/60 shadow-lg mt-4 flex items-center justify-center p-1">
+          <div className="practice-area-photo max-w-lg mx-auto w-full bg-slate-50 rounded-2xl overflow-hidden border-2 border-[#C5A880]/60 shadow-lg mt-4 flex items-center justify-center p-1">
             <img 
               src={employmentImg} 
               alt="Employment Law Advocacy" 
@@ -854,14 +842,14 @@ function EmploymentLawPage({ openConsultModal }: any) {
         </div>
       </section>
 
-      <section className="py-12 bg-[#FFFFFF]">
+      <section className="py-12 bg-transparent">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="bg-[#FFFFFF] border-2 border-slate-200 p-6 sm:p-10 rounded-2xl shadow-lg space-y-5">
+          <div className="reading-panel bg-[#FFFFFF] border-2 border-slate-200 p-6 sm:p-10 rounded-2xl shadow-lg space-y-5">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#11141A]">
               Protecting Worker Rights & Fair Workplace Standards
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              Employees deserve to be treated fairly, lawfully, and with dignity. At So Cal Legal Group, we represent individuals facing wrongful termination, workplace harassment, discrimination, retaliation, wage and hour violations, and other employment disputes. We understand the emotional and financial toll these situations can create, and we are committed to protecting your rights while aggressively pursuing the justice and compensation you deserve.
+              Employees deserve to be treated fairly, lawfully, and with dignity. We represent individuals facing wrongful termination, workplace harassment, discrimination, retaliation, wage and hour violations, and other employment disputes. We understand the emotional and financial toll these situations can create, and we are committed to protecting your rights while aggressively pursuing the justice and compensation you deserve.
             </p>
           </div>
 
@@ -890,14 +878,14 @@ function PersonalInjuryPage({ openConsultModal }: any) {
   return (
     <main className="pt-24 sm:pt-28 pb-20 lg:pb-0">
       {/* Header Banner */}
-      <section className="py-8 sm:py-10 bg-slate-100 text-[#11141A] border-b border-slate-200 text-center">
+      <section className="py-8 sm:py-10 bg-transparent text-[#11141A] border-b border-slate-200 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <span className="text-xs font-bold text-[#B89758] uppercase tracking-widest block">Practice Area Overview</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#11141A]">
             Personal Injury
           </h1>
           {/* Practice Area Photo */}
-          <div className="max-w-lg mx-auto w-full bg-slate-50 rounded-2xl overflow-hidden border-2 border-[#C5A880]/60 shadow-lg mt-4 flex items-center justify-center p-1">
+          <div className="practice-area-photo max-w-lg mx-auto w-full bg-slate-50 rounded-2xl overflow-hidden border-2 border-[#C5A880]/60 shadow-lg mt-4 flex items-center justify-center p-1">
             <img 
               src={injuryImg} 
               alt="Personal Injury Representation" 
@@ -907,14 +895,14 @@ function PersonalInjuryPage({ openConsultModal }: any) {
         </div>
       </section>
 
-      <section className="py-12 bg-[#FFFFFF]">
+      <section className="py-12 bg-transparent">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="bg-[#FFFFFF] border-2 border-slate-200 p-6 sm:p-10 rounded-2xl shadow-lg space-y-5">
+          <div className="reading-panel bg-[#FFFFFF] border-2 border-slate-200 p-6 sm:p-10 rounded-2xl shadow-lg space-y-5">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#11141A]">
               Aggressive Advocacy for Accident & Negligence Victims
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              A serious injury can disrupt every aspect of your life — physically, emotionally, and financially. Whether you were injured in a motor vehicle accident, slip and fall, or another act of negligence, So Cal Legal Group is prepared to fight for the maximum compensation available for your injuries, lost wages, pain and suffering, and future damages. Our goal is not only to help you recover financially, but to help you move forward with confidence.
+              A serious injury can disrupt every aspect of your life: physically, emotionally, and financially. Whether you were injured in a motor vehicle accident, slip and fall, or another act of negligence, we are prepared to fight for the maximum compensation available for your injuries, lost wages, pain and suffering, and future damages. Our goal is not only to help you recover financially, but to help you move forward with confidence.
             </p>
           </div>
 
@@ -943,14 +931,14 @@ function LemonLawPage({ openConsultModal }: any) {
   return (
     <main className="pt-24 sm:pt-28 pb-20 lg:pb-0">
       {/* Header Banner */}
-      <section className="py-8 sm:py-10 bg-slate-100 text-[#11141A] border-b border-slate-200 text-center">
+      <section className="py-8 sm:py-10 bg-transparent text-[#11141A] border-b border-slate-200 text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <span className="text-xs font-bold text-[#B89758] uppercase tracking-widest block">Practice Area Overview</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#11141A]">
             Lemon Law
           </h1>
           {/* Practice Area Photo */}
-          <div className="max-w-lg mx-auto w-full bg-slate-50 rounded-2xl overflow-hidden border-2 border-[#C5A880]/60 shadow-lg mt-4 flex items-center justify-center p-1">
+          <div className="practice-area-photo max-w-lg mx-auto w-full bg-slate-50 rounded-2xl overflow-hidden border-2 border-[#C5A880]/60 shadow-lg mt-4 flex items-center justify-center p-1">
             <img 
               src={lemonImg} 
               alt="California Lemon Law Buybacks" 
@@ -960,14 +948,14 @@ function LemonLawPage({ openConsultModal }: any) {
         </div>
       </section>
 
-      <section className="py-12 bg-[#FFFFFF]">
+      <section className="py-12 bg-transparent">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="bg-[#FFFFFF] border-2 border-slate-200 p-6 sm:p-10 rounded-2xl shadow-lg space-y-5">
+          <div className="reading-panel bg-[#FFFFFF] border-2 border-slate-200 p-6 sm:p-10 rounded-2xl shadow-lg space-y-5">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#11141A]">
               California Consumer Rights & Vehicle Buybacks
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
-              Purchasing or leasing a defective vehicle can be frustrating, stressful, and costly. California law protects consumers from being stuck with vehicles that repeatedly fail to meet quality and safety standards. At So Cal Legal Group, we help clients hold manufacturers accountable and pursue buybacks, replacements, and financial compensation under California Lemon Law.
+              Purchasing or leasing a defective vehicle can be frustrating, stressful, and costly. California law protects consumers from being stuck with vehicles that repeatedly fail to meet quality and safety standards. We help clients hold manufacturers accountable and pursue buybacks, replacements, and financial compensation under California Lemon Law.
             </p>
           </div>
 
@@ -1133,7 +1121,7 @@ function TestimonialsPage({ openConsultModal }: any) {
 
   return (
     <main className="pt-28 sm:pt-36 pb-20 lg:pb-0">
-      <section className="py-16 bg-slate-100 text-[#11141A] text-center border-b border-slate-200">
+      <section className="py-16 bg-transparent text-[#11141A] text-center border-b border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-bold text-[#B89758] uppercase tracking-widest">Client Feedback & Results</span>
           <h1 className="text-4xl lg:text-5xl font-serif font-bold mt-2">
@@ -1145,13 +1133,13 @@ function TestimonialsPage({ openConsultModal }: any) {
         </div>
       </section>
 
-      <section className="py-20 bg-[#FFFFFF]">
+      <section className="py-20 bg-transparent">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
           {/* Testimonial Carousel */}
           {testimonialsList.length > 0 && (
             <div 
-              className="space-y-8 mb-16"
+              className="reading-panel space-y-8 mb-16"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
@@ -1185,7 +1173,7 @@ function TestimonialsPage({ openConsultModal }: any) {
                           {slideItems.map((t, idx) => (
                             <div 
                               key={idx} 
-                              className="bg-[#FFFFFF] border-2 border-[#C5A880]/40 p-8 rounded-3xl shadow-md hover:shadow-xl hover:border-[#C5A880] transition-all flex flex-col justify-between space-y-6 h-full"
+                              className="reading-panel bg-[#FFFFFF] border-2 border-[#C5A880]/40 p-8 rounded-3xl shadow-md hover:shadow-xl hover:border-[#C5A880] transition-all flex flex-col justify-between space-y-6 h-full"
                             >
                               <div>
                                 <div className="flex items-center gap-1 text-[#B89758] mb-4">
@@ -1227,7 +1215,7 @@ function TestimonialsPage({ openConsultModal }: any) {
           )}
 
           {/* Client Review Submission Form */}
-          <div className="bg-[#FFFFFF] border-2 border-[#C5A880] rounded-3xl p-8 sm:p-12 shadow-xl max-w-3xl mx-auto">
+          <div className="reading-panel bg-[#FFFFFF] border-2 border-[#C5A880] rounded-3xl p-8 sm:p-12 shadow-xl max-w-3xl mx-auto">
             <div className="text-center mb-8">
               <span className="text-xs font-bold uppercase tracking-widest text-[#11141A] bg-[#C5A880]/15 px-4 py-1.5 rounded-full border border-[#C5A880]/40">
                 Client Review Submission
@@ -1437,7 +1425,7 @@ function ContactPage() {
 
   return (
     <main className="pt-36 sm:pt-44 lg:pt-48 pb-20 lg:pb-0">
-      <section className="pt-10 sm:pt-14 pb-20 bg-[#FFFFFF]">
+      <section className="pt-10 sm:pt-14 pb-20 bg-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             {/* Left: Contact Details */}
@@ -1446,7 +1434,7 @@ function ContactPage() {
                 Firm Contact Details
               </h2>
 
-              <div className="space-y-6 bg-[#FFFFFF] text-[#11141A] p-8 rounded-3xl border-2 border-[#C5A880] shadow-xl">
+              <div className="reading-panel space-y-6 bg-[#FFFFFF] text-[#11141A] p-8 rounded-3xl border-2 border-[#C5A880] shadow-xl">
                 <div className="flex items-start space-x-4 border-b border-slate-200 pb-5">
                   <Users className="w-6 h-6 text-[#B89758] flex-shrink-0 mt-1" />
                   <div>
@@ -1491,7 +1479,7 @@ function ContactPage() {
                 Send Us A Message
               </h2>
 
-              <form noValidate className="space-y-6 bg-[#FFFFFF] p-8 rounded-3xl border-2 border-slate-200 shadow-xl" onSubmit={handleFormSubmit}>
+              <form noValidate className="reading-panel space-y-6 bg-[#FFFFFF] p-8 rounded-3xl border-2 border-slate-200 shadow-xl" onSubmit={handleFormSubmit}>
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-wider mb-2 text-[#11141A]">First Name *</label>
@@ -1682,7 +1670,7 @@ function ConsultationModal({ closeModal }: { closeModal: () => void }) {
         <div className="text-center mb-6">
           <Shield className="w-10 h-10 text-[#C5A880] mx-auto mb-2" />
           <h2 className="text-3xl font-serif font-bold text-white">Free Consultation</h2>
-          <p className="text-slate-300 text-sm mt-1">Speak directly with So Cal Legal Group, Inc.</p>
+          <p className="text-slate-300 text-sm mt-1">Speak directly with our legal team.</p>
         </div>
 
         <form noValidate onSubmit={handleModalSubmit} className="space-y-4">
@@ -1757,7 +1745,7 @@ function ConsultationModal({ closeModal }: { closeModal: () => void }) {
 // Dedicated Legal Disclaimer Page Component
 function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
   return (
-    <main className="pt-28 sm:pt-36 pb-20 bg-slate-50 min-h-screen font-sans">
+    <main className="pt-28 sm:pt-36 pb-20 bg-white min-h-screen font-sans">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Breadcrumb Navigation */}
@@ -1773,7 +1761,7 @@ function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
         </div>
 
         {/* Hero Card */}
-        <div className="bg-[#FFFFFF] rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200 mb-8">
+        <div className="reading-panel bg-[#FFFFFF] rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200 mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#C5A880]/15 border border-[#C5A880]/40 rounded-full mb-4 text-xs font-bold text-[#11141A] uppercase tracking-wider">
             <Scale className="w-3.5 h-3.5 text-[#B89758]" />
             <span>Important Terms & Disclosures</span>
@@ -1789,10 +1777,10 @@ function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
         {/* Detailed Sections */}
         <div className="space-y-6">
           
-          <div className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+          <div className="reading-panel bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
             <h2 className="text-xl font-serif font-bold text-[#11141A] flex items-center gap-2.5">
               <Shield className="w-5 h-5 text-[#B89758]" />
-              1. General Information Only — Not Legal Advice
+              1. General Information Only: Not Legal Advice
             </h2>
             <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
               The materials and information provided on this website are for general informational and educational purposes only. Nothing on this website should be interpreted or construed as legal advice, legal opinion, or the provision of legal services on any specific matter. Every legal dispute or matter depends heavily upon its own specific facts and circumstances.
@@ -1802,7 +1790,7 @@ function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
             </p>
           </div>
 
-          <div className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+          <div className="reading-panel bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
             <h2 className="text-xl font-serif font-bold text-[#11141A] flex items-center gap-2.5">
               <Users className="w-5 h-5 text-[#B89758]" />
               2. No Attorney-Client Relationship Formed
@@ -1820,7 +1808,7 @@ function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
             </ul>
           </div>
 
-          <div className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+          <div className="reading-panel bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
             <h2 className="text-xl font-serif font-bold text-[#11141A] flex items-center gap-2.5">
               <Mail className="w-5 h-5 text-[#B89758]" />
               3. Confidentiality & Electronic Communications Notice
@@ -1833,7 +1821,7 @@ function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
             </p>
           </div>
 
-          <div className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+          <div className="reading-panel bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
             <h2 className="text-xl font-serif font-bold text-[#11141A] flex items-center gap-2.5">
               <Award className="w-5 h-5 text-[#B89758]" />
               4. Prior Results and Testimonials
@@ -1846,7 +1834,7 @@ function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
             </p>
           </div>
 
-          <div className="bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
+          <div className="reading-panel bg-[#FFFFFF] rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-3">
             <h2 className="text-xl font-serif font-bold text-[#11141A] flex items-center gap-2.5">
               <Scale className="w-5 h-5 text-[#B89758]" />
               5. Attorney Advertising & California Bar Admissions
@@ -1885,13 +1873,13 @@ function DisclaimerPage({ setCurrentPage, openConsultModal }: any) {
 // Footer Component
 function Footer({ setCurrentPage, openConsultModal }: any) {
   return (
-    <footer className="bg-[#0D0D0D] text-white pt-20 pb-12 border-t-2 border-[#C5A880]">
+    <footer className="relative z-10 bg-[#0D0D0D] text-white pt-20 pb-12 border-t-2 border-[#C5A880]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Multi-Column Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 pb-12 border-b border-slate-800">
           
-          {/* Column 1: Logo & Attorney Info */}
+          {/* Column 1: Logo & Contact Info */}
           <div className="space-y-6">
             <img
               src={logoImg}
@@ -1899,7 +1887,6 @@ function Footer({ setCurrentPage, openConsultModal }: any) {
               className="h-24 w-auto object-contain brightness-0 invert"
             />
             <div className="text-sm space-y-3 text-slate-300 font-sans">
-              <p className="font-bold text-white text-base">Arpi Sislyan, Esq. (Partner)</p>
               <p><a href="tel:8182322760" className="hover:text-[#C5A880] transition-colors">(818) 232-2760</a></p>
               <p><a href="mailto:info@sclglawyers.com" className="hover:text-[#C5A880] transition-colors">info@sclglawyers.com</a></p>
               <p className="leading-snug">
@@ -1922,7 +1909,7 @@ function Footer({ setCurrentPage, openConsultModal }: any) {
               </li>
               <li>
                 <button onClick={() => setCurrentPage("about")} className="text-slate-300 hover:text-[#C5A880] transition-colors cursor-pointer flex items-center gap-2">
-                  <span>&bull;</span> Attorney Profile
+                  <span>&bull;</span> About Us
                 </button>
               </li>
               <li>
@@ -1987,10 +1974,10 @@ function Footer({ setCurrentPage, openConsultModal }: any) {
             <Scale className="w-3.5 h-3.5 text-[#C5A880]" /> Legal Disclaimer & Notice
           </p>
           <p>
-            The information presented on this website is for general informational and educational purposes only and does not constitute formal legal advice. Viewing this website or communicating with So Cal Legal Group, Inc. or Arpi Sislyan, Esq. via contact forms, email, or telephone does not create an attorney-client relationship. Confidential, sensitive, or time-critical information should not be transmitted through this website.
+            The information presented on this website is for general informational and educational purposes only and does not constitute formal legal advice. Viewing this website or communicating with So Cal Legal Group, Inc. via contact forms, email, or telephone does not create an attorney-client relationship. Confidential, sensitive, or time-critical information should not be transmitted through this website.
           </p>
           <p>
-            An attorney-client relationship is created exclusively through an express written agreement signed by both the client and So Cal Legal Group, Inc. Prior case results, verdicts, settlements, and testimonials do not guarantee, warrant, or predict similar outcomes in future matters. Arpi Sislyan, Esq. is licensed to practice law in California. This site may be considered Attorney Advertising under California State Bar rules.
+            An attorney-client relationship is created exclusively through an express written agreement signed by both the client and So Cal Legal Group, Inc. Prior case results, verdicts, settlements, and testimonials do not guarantee, warrant, or predict similar outcomes in future matters. This site may be considered Attorney Advertising under California State Bar rules.
           </p>
         </div>
 
