@@ -42,31 +42,10 @@
   z-index: 21;
   background-color: #fff;
 }
-
-/* Keep the opening text on white and place its emblem in the right column.
+/* Keep the opening text and consultation card on white.
    The page watermark resumes below this section. */
 .home-hero {
   position: relative;
   z-index: 21;
   background-color: #fff;
-}
-
-.hero-scales {
-  width: min(100%, 30rem);
-  aspect-ratio: 548 / 405;
-  -webkit-mask-size: 100% auto;
-  mask-size: 100% auto;
-  -webkit-mask-position: center top;
-  mask-position: center top;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  mask-mode: alpha;
-  background-color: #11141a;
-  opacity: var(--watermark-opacity);
-  pointer-events: none;
-  user-select: none;
-}
-
-@media (max-width: 1023px) {
-  .hero-scales { width: min(70%, 20rem); }
 }
