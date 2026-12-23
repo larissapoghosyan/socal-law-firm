@@ -420,12 +420,12 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
       <section className="home-hero relative bg-[#FFFFFF] text-[#11141A] py-16 lg:py-24 overflow-hidden border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 xl:gap-16 items-start">
-            <div className="space-y-6">
+            <div className="@container space-y-6">
 
               {/* Hero Heading */}
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#11141A] leading-tight tracking-tight">
-                Representation Built on{" "}
-                <span className="text-[#B89758] italic block sm:inline-block mt-1">Trust, Integrity & Results</span>
+              <h1 className="text-[clamp(1.5rem,10cqi,3.25rem)] font-serif font-bold text-[#11141A] leading-tight tracking-tight">
+                <span className="block whitespace-nowrap">Representation Built on</span>{" "}
+                <span className="text-[#B89758] italic block whitespace-nowrap mt-1">Trust, Integrity & Results</span>
               </h1>
 
               <p className="text-lg text-slate-700 leading-8 font-sans border-l-4 border-[#C5A880] pl-5 font-normal">
