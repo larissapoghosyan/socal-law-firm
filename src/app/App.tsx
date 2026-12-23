@@ -419,32 +419,18 @@ function HomePage({ setCurrentPage, openConsultModal }: any) {
       {/* Hero Section */}
       <section className="home-hero relative bg-[#FFFFFF] text-[#11141A] py-16 lg:py-24 overflow-hidden border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-10 xl:gap-16 items-start">
-            <div className="space-y-8">
-              
+          <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 xl:gap-16 items-start">
+            <div className="space-y-6">
+
               {/* Hero Heading */}
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-black text-[#11141A] leading-tight tracking-tight">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#11141A] leading-tight tracking-tight">
                 Representation Built on{" "}
-                <span className="text-[#B89758] italic block sm:inline-block font-extrabold mt-1">Trust, Integrity & Results</span>
+                <span className="text-[#B89758] italic block sm:inline-block mt-1">Trust, Integrity & Results</span>
               </h1>
-              
-              <p className="text-base sm:text-lg lg:text-xl text-slate-800 leading-relaxed font-sans border-l-4 border-[#C5A880] pl-6 font-medium">
+
+              <p className="text-lg text-slate-700 leading-8 font-sans border-l-4 border-[#C5A880] pl-5 font-normal">
                 At So Cal Legal Group, we believe every client deserves honesty, respect, and unwavering advocacy. We built our firm on integrity, trust, and a commitment to standing up for individuals when they need it most. Whether you are facing workplace injustice, recovering from a serious injury, or dealing with a defective vehicle, our mission is simple: protect your rights, guide you through the legal process, and fight relentlessly for the outcome you deserve. We take pride in providing personalized representation with the dedication, compassion, and results-driven approach every client deserves.
               </p>
-              
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 pt-4">
-                <button 
-                  onClick={openConsultModal}
-                  className="bg-[#C5A880] hover:bg-[#B89758] text-[#11141A] px-7 py-4 rounded-xl text-sm sm:text-base font-bold shadow-lg transition-all transform hover:-translate-y-0.5 cursor-pointer uppercase tracking-wider border border-[#B89758] whitespace-nowrap flex-shrink-0 text-center">
-                  Schedule Free Consultation
-                </button>
-                <a 
-                  href="tel:8182322760"
-                  className="bg-slate-100 hover:bg-slate-200 text-[#11141A] border border-slate-300 px-6 py-4 rounded-xl text-sm sm:text-base font-bold transition-all flex items-center justify-center gap-3 whitespace-nowrap flex-shrink-0">
-                  <Phone className="w-5 h-5 text-[#B89758]" />
-                  (818) 232-2760
-                </a>
-              </div>
             </div>
 
             <HomeConsultationForm />
@@ -724,79 +710,86 @@ function HomeConsultationForm() {
   const buttonClass = "inline-flex items-center justify-center gap-2 rounded-xl border border-[#B89758] bg-[#C5A880] px-6 py-3.5 text-sm font-bold text-[#11141A] transition-colors hover:bg-[#B89758] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B89758] cursor-pointer disabled:opacity-60 disabled:cursor-wait";
 
   return (
-    <aside aria-labelledby="home-consultation-title" className="w-full rounded-3xl border border-[#C5A880]/60 border-t-4 border-t-[#B89758] bg-[#FAF8F5] p-2 sm:p-3 shadow-xl">
-      <div className="rounded-2xl border border-[#C5A880]/40 bg-white p-5 sm:p-7">
-        <h2 id="home-consultation-title" className="text-3xl sm:text-4xl font-serif font-bold text-[#11141A]">Free case review</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">A short summary is enough. We’ll follow up to talk through your options.</p>
+    <aside aria-labelledby="home-consultation-title" className="reading-panel w-full bg-[#FFFFFF] p-6 sm:p-8 rounded-3xl border-2 border-[#C5A880]/40 shadow-xl">
+      <form noValidate onSubmit={handleSubmit}>
+        <div>
+          <h2 id="home-consultation-title" className="text-3xl sm:text-4xl font-serif font-bold text-[#11141A]">Free case review</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">A short summary is enough. We’ll follow up to talk through your options.</p>
 
-        {submitted ? (
-          <div role="status" className="py-10 space-y-4">
-            <CheckCircle2 className="h-10 w-10 text-[#B89758]" aria-hidden="true" />
-            <h3 className="text-2xl font-serif font-bold">Thank you for reaching out.</h3>
-            <p className="text-sm leading-relaxed text-slate-600">Your consultation request has been sent. Our team will follow up with you.</p>
+          {submitted ? (
+            <div role="status" className="py-10 space-y-4">
+              <CheckCircle2 className="h-10 w-10 text-[#B89758]" aria-hidden="true" />
+              <h3 className="text-2xl font-serif font-bold">Thank you for reaching out.</h3>
+              <p className="text-sm leading-relaxed text-slate-600">Your consultation request has been sent. Our team will follow up with you.</p>
+            </div>
+          ) : (
+            <div className="mt-5">
+              <p aria-live="polite" className="text-xs font-bold uppercase tracking-wider text-slate-500">Step {step} of 2 · {step === 1 ? "Your legal matter" : "Contact details"}</p>
+              <div role="progressbar" aria-label="Consultation steps" aria-valuemin={0} aria-valuemax={2} aria-valuenow={step} className="my-3 h-2 overflow-hidden rounded-full bg-[#C5A880]/20">
+                <div className={`h-full rounded-full bg-[#B89758] transition-all ${step === 1 ? "w-1/2" : "w-full"}`} />
+              </div>
+
+              <fieldset hidden={step !== 1} disabled={step !== 1}>
+                <legend className="mb-2 text-sm font-bold text-[#11141A]">What is this about? <span aria-hidden="true">*</span></legend>
+                <div className="space-y-1">
+                  {consultationTopics.map((item, index) => (
+                    <label key={item.label} className={`flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2.5 text-sm leading-relaxed cursor-pointer transition-colors hover:bg-[#FAF8F5] ${topic === item.label ? "border-[#B89758] bg-[#FAF8F5]" : "border-transparent"}`}>
+                      <input ref={index === 0 ? topicRef : undefined} type="radio" name="topic" value={item.label} checked={topic === item.label} onChange={() => { setTopic(item.label); setErrorMessage(""); }} required className="h-4 w-4 shrink-0 accent-[#8B6B39] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B89758]" />
+                      {item.label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <fieldset hidden={step !== 2} disabled={step !== 2 || isSubmitting} className="space-y-4">
+                <legend className="mb-3 text-sm font-bold">How can we reach you?</legend>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="home-first-name" className="block text-xs font-bold mb-1.5">First name *</label>
+                    <input ref={firstNameRef} id="home-first-name" name="firstName" autoComplete="given-name" required minLength={2} className={inputClass} />
+                  </div>
+                  <div>
+                    <label htmlFor="home-last-name" className="block text-xs font-bold mb-1.5">Last name *</label>
+                    <input id="home-last-name" name="lastName" autoComplete="family-name" required minLength={2} className={inputClass} />
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="home-phone" className="block text-xs font-bold mb-1.5">Phone *</label>
+                  <input id="home-phone" name="phone" type="tel" autoComplete="tel" required className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="home-email" className="block text-xs font-bold mb-1.5">Email *</label>
+                  <input id="home-email" name="email" type="email" autoComplete="email" required className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="home-message" className="block text-xs font-bold mb-1.5">Brief details *</label>
+                  <textarea id="home-message" name="message" rows={3} required minLength={5} placeholder="Tell us a little about your legal matter…" className={`${inputClass} resize-y`} />
+                </div>
+              </fieldset>
+
+              {errorMessage && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{errorMessage}</p>}
+            </div>
+          )}
+        </div>
+
+        {!submitted && (
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            {step === 2 && <button type="button" disabled={isSubmitting} onClick={() => { setStep(1); setErrorMessage(""); requestAnimationFrame(() => topicRef.current?.focus()); }} className="rounded-lg px-2 py-3 text-sm font-bold text-slate-600 hover:text-[#11141A] focus-visible:outline-2 focus-visible:outline-[#B89758] cursor-pointer disabled:opacity-60">Back</button>}
+            <button type="submit" disabled={isSubmitting} className={buttonClass}>
+              {step === 1 ? <>Continue <ArrowRight className="h-4 w-4" aria-hidden="true" /></> : isSubmitting ? "Sending…" : "Request free consultation"}
+            </button>
           </div>
-        ) : (
-          <form noValidate onSubmit={handleSubmit} className="mt-5">
-            <p aria-live="polite" className="text-xs font-bold uppercase tracking-wider text-slate-500">Step {step} of 2 · {step === 1 ? "Your legal matter" : "Contact details"}</p>
-            <div role="progressbar" aria-label="Consultation steps" aria-valuemin={0} aria-valuemax={2} aria-valuenow={step} className="my-3 h-2 overflow-hidden rounded-full bg-[#C5A880]/20">
-              <div className={`h-full rounded-full bg-[#B89758] transition-all ${step === 1 ? "w-1/2" : "w-full"}`} />
-            </div>
-
-            <fieldset hidden={step !== 1} disabled={step !== 1}>
-              <legend className="mb-2 text-sm font-bold text-[#11141A]">What is this about? <span aria-hidden="true">*</span></legend>
-              <div className="space-y-1">
-                {consultationTopics.map((item, index) => (
-                  <label key={item.label} className={`flex min-h-11 items-center gap-3 rounded-lg border px-3 py-2.5 text-sm leading-relaxed cursor-pointer transition-colors hover:bg-[#FAF8F5] ${topic === item.label ? "border-[#B89758] bg-[#FAF8F5]" : "border-transparent"}`}>
-                    <input ref={index === 0 ? topicRef : undefined} type="radio" name="topic" value={item.label} checked={topic === item.label} onChange={() => { setTopic(item.label); setErrorMessage(""); }} required className="h-4 w-4 shrink-0 accent-[#8B6B39] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B89758]" />
-                    {item.label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-
-            <fieldset hidden={step !== 2} disabled={step !== 2 || isSubmitting} className="space-y-4">
-              <legend className="mb-3 text-sm font-bold">How can we reach you?</legend>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="home-first-name" className="block text-xs font-bold mb-1.5">First name *</label>
-                  <input ref={firstNameRef} id="home-first-name" name="firstName" autoComplete="given-name" required minLength={2} className={inputClass} />
-                </div>
-                <div>
-                  <label htmlFor="home-last-name" className="block text-xs font-bold mb-1.5">Last name *</label>
-                  <input id="home-last-name" name="lastName" autoComplete="family-name" required minLength={2} className={inputClass} />
-                </div>
-              </div>
-              <div>
-                <label htmlFor="home-phone" className="block text-xs font-bold mb-1.5">Phone *</label>
-                <input id="home-phone" name="phone" type="tel" autoComplete="tel" required className={inputClass} />
-              </div>
-              <div>
-                <label htmlFor="home-email" className="block text-xs font-bold mb-1.5">Email *</label>
-                <input id="home-email" name="email" type="email" autoComplete="email" required className={inputClass} />
-              </div>
-              <div>
-                <label htmlFor="home-message" className="block text-xs font-bold mb-1.5">Brief details *</label>
-                <textarea id="home-message" name="message" rows={3} required minLength={5} placeholder="Tell us a little about your legal matter…" className={`${inputClass} resize-y`} />
-              </div>
-            </fieldset>
-
-            {errorMessage && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{errorMessage}</p>}
-
-            <div className="mt-5 flex flex-wrap items-center gap-4">
-              {step === 2 && <button type="button" disabled={isSubmitting} onClick={() => { setStep(1); setErrorMessage(""); requestAnimationFrame(() => topicRef.current?.focus()); }} className="rounded-lg px-2 py-3 text-sm font-bold text-slate-600 hover:text-[#11141A] focus-visible:outline-2 focus-visible:outline-[#B89758] cursor-pointer disabled:opacity-60">Back</button>}
-              <button type="submit" disabled={isSubmitting} className={buttonClass}>
-                {step === 1 ? <>Continue <ArrowRight className="h-4 w-4" aria-hidden="true" /></> : isSubmitting ? "Sending…" : "Request free consultation"}
-              </button>
-            </div>
-            <p className="mt-4 text-xs leading-relaxed text-slate-500">No cost. No obligation.</p>
-            {step === 2 && <p className="mt-2 text-xs leading-relaxed text-slate-500">Submitting does not create an attorney-client relationship. Please do not include confidential or time-sensitive information.</p>}
-          </form>
         )}
 
-        <div className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-600">
-          Prefer to call? <a href="tel:8182322760" className="inline-block font-bold text-[#11141A] hover:text-[#8B6B39]">(818) 232-2760</a>
+        <div>
+          {!submitted && <p className="mt-4 text-xs leading-relaxed text-slate-500">No cost. No obligation.</p>}
+          {!submitted && step === 2 && <p className="mt-2 text-xs leading-relaxed text-slate-500">Submitting does not create an attorney-client relationship. Please do not include confidential or time-sensitive information.</p>}
+
+          <div className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-600">
+            Prefer to call? <a href="tel:8182322760" className="inline-block font-bold text-[#11141A] hover:text-[#8B6B39]">(818) 232-2760</a>
+          </div>
         </div>
-      </div>
+      </form>
     </aside>
   );
 }
