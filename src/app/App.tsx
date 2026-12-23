@@ -624,7 +624,7 @@ const consultationTopics = [
   { label: "Lemon Law", area: "Lemon Law" },
   { label: "Employment Law", area: "Employment Law" },
   { label: "Personal Injury", area: "Personal Injury" },
-  { label: "Something else / more than one of the above", area: "Other Legal Matter" },
+  { label: "Other", area: "Other Legal Matter" },
 ];
 
 function HomeConsultationForm() {
@@ -714,7 +714,7 @@ function HomeConsultationForm() {
       <form noValidate onSubmit={handleSubmit}>
         <div>
           <h2 id="home-consultation-title" className="text-3xl sm:text-4xl font-serif font-bold text-[#11141A]">Free case review</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">A short summary is enough. We’ll follow up to talk through your options.</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">A brief overview of your situation is all we need to get started. Our team will be in touch to discuss your options and guide you through the next steps.</p>
 
           {submitted ? (
             <div role="status" className="py-10 space-y-4">
